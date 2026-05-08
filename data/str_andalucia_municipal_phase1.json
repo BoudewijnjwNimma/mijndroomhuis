@@ -1,0 +1,501 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "phase": "1",
+    "region": "andalucia",
+    "parent_file": "str_legal_knowledge_spain_v2.json",
+    "last_updated": "2026-05-08",
+    "scope": "9 gemeenten in Andalucia: 8 Costa del Sol gemeenten plus Sevilla. Geselecteerd op Nederlands STR-koopvolume en regulatoire relevantie.",
+    "selection_assumption": "Granada, Cordoba, Almeria zijn weggelaten omdat Nederlands STR-volume daar relatief beperkt is. Cadiz stad weggelaten om dezelfde reden. Toevoegen kan in fase 1b indien gewenst.",
+    "score_modificator_application": "score_modificator wordt opgeteld bij regionale Andalucia weighted_total (6.35). Eindscore is begrensd op 1.0 tot 10.0.",
+    "knockout_logic": "huidige_status = gesloten triggert knockout: tool moet woning afwijzen voor nieuwe instap zonder bestaande VFT. huidige_status = saturatie_cap triggert wijkcheck: alleen wijken met huidige_status = open binnen die gemeente zijn haalbaar."
+  },
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-05-08",
+      "author": "Claude (Opus 4.7)",
+      "changes": [
+        "Eerste versie met 9 Andalusische gemeenten: Malaga, Marbella, Estepona, Fuengirola, Mijas, Torremolinos, Benalmadena, Nerja, Sevilla",
+        "Compactere versie zonder gedetailleerde handhavingsdata per gemeente",
+        "Score-modificators tussen -0.5 en +2.0",
+        "Wijkclassificatie waar concrete data beschikbaar"
+      ]
+    }
+  ],
+  "gemeenten": {
+    "malaga_stad": {
+      "common_name": "Malaga stad",
+      "huidige_status": "gesloten",
+      "score_modificator": 2.0,
+      "saturatie_regel": {
+        "actief": true,
+        "drempel_percentage": 8.0,
+        "meetniveau": "barrio",
+        "bron_artikel": "Disposicion adicional 3a PGOU Malaga, gepubliceerd in BOP Malaga 6 augustus 2025, op basis van Decreto 31/2024 art. 41 ter en Decreto-Ley 1/2025 art. 6"
+      },
+      "wijken": {
+        "gesloten": [
+          "Centro distrito (65% concentratie van VUT in stad, alle barrios in centrum boven 8%)",
+          "53 barrios boven 8%-drempel (peildatum juli 2025, was 43 in oktober 2024)",
+          "Specifieke gesloten barrios omvatten Bailen-Miraflores, Ciudad Jardin (uitgebreid in 2025-update)"
+        ],
+        "beperkt": [
+          "32 barrios met saturatie 4,53-8%: nieuwe registratie alleen toegestaan tot 8%-cap is bereikt, en alleen met onafhankelijke straatingang",
+          "Plus stadsbreed: 3-jarig moratorium tot circa augustus 2028, geen nieuwe registraties stadsbreed gedurende PGOU-herziening"
+        ],
+        "open": [
+          "Niet-residentiele zones (46 barrios): commercieel/industrieel, geen woonbestemming dus geen STR mogelijk",
+          "Resterende residentiele barrios onder 4,53%: registratie mogelijk mits onafhankelijke ingang en onafhankelijke nutsvoorzieningen, maar momenteel onder stadsbreed moratorium"
+        ]
+      },
+      "politieke_richting": "verstrengend",
+      "politieke_notitie": "Burgemeester Francisco de la Torre (PP) heeft moratorium doorgedrukt. PSOE-oppositie wil zelfs verdergaan en stad als zona tensionada uitroepen. Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Onafhankelijke ingang vanaf de straat (Instruccion 1/2024, art. 7.1.6 PGOU)",
+        "Onafhankelijke nutsvoorzieningen (water, licht, gas) volledig gescheiden van rest van gebouw",
+        "Conformiteit met PGOU 2011 art. 6.4.2 lid 2 voor hospedaje-gebruik",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)"
+      ],
+      "bronnen": [
+        {
+          "titel": "Aprobacion definitiva modificacion PGOU - Disposicion adicional 3a (BOP Malaga)",
+          "url": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/178062/COMUNICADO.pdf",
+          "datum": "2025-08-06",
+          "type": "primair"
+        },
+        {
+          "titel": "Instruccion 1/2024 sobre aplicacion normativa urbanistica viviendas turisticas",
+          "url": "https://urbanismo.malaga.eu/export/sites/urbanismo/.galleries/INSTRUCCIONES/Instruccion-1-2024-aplicacion-normativa-urbanistica-viviendas-turisticas.pdf",
+          "datum": "2024-06-07",
+          "type": "primair"
+        },
+        {
+          "titel": "Aprobacion inicial PGOU 43 barrios (BOP Malaga)",
+          "url": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/176212/COMUNICADO.pdf",
+          "datum": "2025-01-13",
+          "type": "primair"
+        },
+        {
+          "titel": "Informe Servicio Planificacion PL51/24",
+          "url": "https://urbanismo.malaga.eu/export/sites/urbanismo/anuncios-de-planeamiento/planificacion/modificacion-de-elementos/Anuncios-Planeamiento-Modificacion/PL51_2024/04-2024-10-17-01-Informe-Serv.-Planificacion-propuesta-AI_PL51-24.pdf",
+          "datum": "2024-10-17",
+          "type": "primair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "marbella": {
+      "common_name": "Marbella",
+      "huidige_status": "open",
+      "score_modificator": 0.0,
+      "saturatie_regel": {
+        "actief": false,
+        "drempel_percentage": null,
+        "meetniveau": null,
+        "bron_artikel": "Geen formele cap. Burgemeester Angeles Munoz heeft expliciet aangegeven (februari 2025) dat Marbella geen cap zoals Malaga gaat invoeren."
+      },
+      "wijken": {
+        "gesloten": [],
+        "beperkt": [
+          "Locales comerciales op begane grond: ordenanza in voorbereiding om commerciele units om te zetten naar STR te verhinderen",
+          "Centro historico Marbella: aanvullende esthetische normen onder Ordenanza Zona Centro 2024"
+        ],
+        "open": [
+          "Litoral (kustlinie)",
+          "Golfomgevingen (golfresort-urbanisaties)",
+          "Centrum stadshuizen (mits niet ground-floor commercial conversion)",
+          "Buitenwijken en urbanisaties zoals Nueva Andalucia, San Pedro, Puerto Banus"
+        ]
+      },
+      "politieke_richting": "stabiel",
+      "politieke_notitie": "PP-bestuur, burgemeester Angeles Munoz beschouwt STR als onderdeel van toeristisch model. Nieuwe PGOM (Plan General de Ordenacion Municipal) in voorbereiding zal mogelijk zonering toevoegen. Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Gemeentelijk register (Registro Municipal de Viviendas Turisticas) in voorbereiding sinds februari 2025, tijdlijn niet bevestigd",
+        "Geen conversie van locales comerciales op begane grond naar STR (in voorbereiding)",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)"
+      ],
+      "bronnen": [
+        {
+          "titel": "Aankondiging Registro Municipal de Viviendas Turisticas (officiele gemeente Marbella)",
+          "url": "https://www.marbella.es/actualidad/noticias/marbella-contara-con-un-registro-municipal-de-viviendas-turisticas-y-con-una-nueva-normativa-que-limitara-el-cambio-de-uso-para-esta-actividad-de-los-locales-comerciales.html",
+          "datum": "2025-02-19",
+          "type": "primair"
+        },
+        {
+          "titel": "PGOU/PGOM Marbella documentos en tramite",
+          "url": "https://urbanismo.marbella.es/",
+          "datum": null,
+          "type": "primair"
+        },
+        {
+          "titel": "Texto Refundido Ordenanza Zona Centro Marbella (2024)",
+          "url": "https://urbanismo.marbella.es/destacados.html",
+          "datum": "2024-04-23",
+          "type": "primair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "estepona": {
+      "common_name": "Estepona",
+      "huidige_status": "open",
+      "score_modificator": -0.5,
+      "saturatie_regel": {
+        "actief": false,
+        "drempel_percentage": null,
+        "meetniveau": null,
+        "bron_artikel": "Geen formele cap. Recente VFT-registraties bevestigen dat tramitering werkt (bijvoorbeeld VUT/MA/100466 toegekend op 27 april 2026)."
+      },
+      "wijken": {
+        "gesloten": [],
+        "beperkt": [
+          "Casco antiguo / centro historico Estepona: aanvullende esthetische eisen, maar geen STR-verbod"
+        ],
+        "open": [
+          "Litoral en Avenida del Mar zone",
+          "Urbanisaties west (richting Sotogrande): Costalita, El Paraiso, Cancelada",
+          "Urbanisaties oost: Bahia Dorada, Buenas Noches",
+          "Nieuwbouwgebieden langs N-340"
+        ]
+      },
+      "politieke_richting": "stabiel",
+      "politieke_notitie": "PP-bestuur, burgemeester Jose Maria Garcia Urbano. Estepona positioneert zich actief als rustigere alternatief voor Marbella en heeft geen indicatie gegeven van voorgenomen STR-beperkingen. Nieuwbouwprogramma loopt door. Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)",
+        "Verklaring urbanistische compatibiliteit blijft vereist (Decreto 31/2024)",
+        "Geen verdere gemeentelijke specifieke eisen bovenop regionale Andalusische regelgeving"
+      ],
+      "bronnen": [
+        {
+          "titel": "Caso registro VFT/MA/100466 Estepona toegekend 27 april 2026",
+          "url": "https://www.andaluciainformacion.es/articulo/sevilla/bloqueo-registro-turismo-ralentiza-inscripcion-nuevas-viviendas-turisticas/202605060911063254684.html",
+          "datum": "2026-05-06",
+          "type": "tertiair"
+        },
+        {
+          "titel": "Ordenanzas municipales Estepona (officieel portaal)",
+          "url": "https://ayuntamiento.estepona.es/ayuntamiento/documentos/ordenanzas-municipales",
+          "datum": null,
+          "type": "primair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "fuengirola": {
+      "common_name": "Fuengirola",
+      "huidige_status": "beperkt",
+      "score_modificator": 1.0,
+      "saturatie_regel": {
+        "actief": false,
+        "drempel_percentage": null,
+        "meetniveau": null,
+        "bron_artikel": "Geen formele percentage-cap. Wel toegangsvereiste op basis van art. 7.1.6 PGOU Fuengirola: alleen woningen met onafhankelijke straatingang kwalificeren."
+      },
+      "wijken": {
+        "gesloten": [
+          "Onafhankelijke ingangseis sluit feitelijk alle reguliere appartementen in plurifamiliaire gebouwen uit, ongeacht wijk"
+        ],
+        "beperkt": [
+          "Torreblanca-Carvajal (13,9% residentiele toeristische druk, hoogste in stad)",
+          "Las Chozas (13,5%)",
+          "Centro (10,2%)",
+          "Miramar (8,4%)",
+          "Los Boliches (7,9%)"
+        ],
+        "open": [
+          "Vrijstaande woningen (chalets) met eigen straatingang, ongeacht wijk",
+          "Begane-grondsappartementen met onafhankelijke ingang en nutsvoorzieningen",
+          "Wijken met lagere toeristische druk: Los Pacos buitenrand, Torrequebrada-zijde"
+        ]
+      },
+      "politieke_richting": "verstrengend",
+      "politieke_notitie": "PP-bestuur, burgemeester Ana Mula. Sinds augustus 2024 actief beleid: 600+ inscripciones gecanceld via art. 7.1.6 PGOU, IBI-bonus van 30% ingetrokken voor STR-eigenaren, fiscale tarief verhoogd naar Tarifa B (hotel-niveau). Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Onafhankelijke straatingang (PGOU art. 7.1.6) - feitelijke knockout voor reguliere appartementen",
+        "Onafhankelijke nutsvoorzieningen",
+        "Tarifa B fiscaal regime van toepassing (hogere afvalbelasting)",
+        "Geen IBI-bonus voor empadronados STR-eigenaren",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)"
+      ],
+      "bronnen": [
+        {
+          "titel": "Comunicado Ayuntamiento Fuengirola limitacion VUT",
+          "url": "https://www.fuengirola.es/el-ayuntamiento-limitara-el-registro-de-mas-viviendas-turisticas-en-fuengirola/",
+          "datum": "2024-08-13",
+          "type": "primair"
+        },
+        {
+          "titel": "Cope Malaga - Fuengirola limitarari viviendas turisticas",
+          "url": "https://www.cope.es/emisoras/andalucia/malaga-provincia/malaga/noticias/fuengirola-suma-lista-municipios-que-limitaran-las-viviendas-turisticas-20240814_3441995",
+          "datum": "2024-08-14",
+          "type": "tertiair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "mijas": {
+      "common_name": "Mijas",
+      "huidige_status": "open",
+      "score_modificator": 0.0,
+      "saturatie_regel": {
+        "actief": false,
+        "drempel_percentage": null,
+        "meetniveau": null,
+        "bron_artikel": "Geen formele cap. Mijas Urbanismo faciliteert nog steeds VUT-registratie via certificado de prescripcion urbanistica y habitabilidad voor woningen zonder primera ocupacion-licentie."
+      },
+      "wijken": {
+        "gesloten": [],
+        "beperkt": [
+          "Mijas Pueblo casco antiguo: gebruikelijke esthetische beperkingen, maar geen specifiek STR-verbod"
+        ],
+        "open": [
+          "La Cala de Mijas",
+          "Las Lagunas",
+          "Calahonda",
+          "Riviera del Sol",
+          "Miraflores",
+          "Vrijstaande villa's in alle urbanisaties (Mijas Golf, El Chaparral, etc.)"
+        ]
+      },
+      "politieke_richting": "stabiel",
+      "politieke_notitie": "PP-bestuur, burgemeester Ana Mata. Mijas heeft historisch een faciliterend beleid voor VUT-registratie en heeft geen aankondiging gedaan van saturatie-zonering. AFO-status (Asimilado Fuera de Ordenacion) is wel een veelvoorkomende blocker bij oudere woningen. Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Voor woningen zonder licencia de primera ocupacion: gemeentelijk certificaat aanvragen (Mijas faciliteert dit actief)",
+        "AFO-woningen kunnen niet als VUT worden geregistreerd zonder expliciete gemeentelijke goedkeuring",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)"
+      ],
+      "bronnen": [
+        {
+          "titel": "Mijas Urbanismo: facilitering VUT-inschrijving",
+          "url": "https://www.mijas.es/portal/en/urbanismo-impulsa-las-viviendas-turisticas-ayudando-a-los-vecinos-a-gestionar-su-inscripcion-en-el-registro-de-la-junta/",
+          "datum": "2016-06-16",
+          "type": "primair"
+        },
+        {
+          "titel": "PGOU Mijas Texto Refundido (Normativa Urbanistica)",
+          "url": "https://www.mijas.es/files/adjuntos/Urbanismo/PGOU_Texto_Refundido_2013/NORMATIVA%20URBANISTICA.pdf",
+          "datum": "2013",
+          "type": "primair"
+        },
+        {
+          "titel": "Ordenanzas y Reglamentos Mijas (officieel portaal)",
+          "url": "https://www.mijas.es/portal/en/tu-ayuntamiento/departamentos-servicios/ordenanzas/",
+          "datum": null,
+          "type": "primair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "torremolinos": {
+      "common_name": "Torremolinos",
+      "huidige_status": "open",
+      "score_modificator": 0.0,
+      "saturatie_regel": {
+        "actief": false,
+        "drempel_percentage": null,
+        "meetniveau": null,
+        "bron_artikel": "Geen specifieke gemeentelijke STR-verordening. Torremolinos volgt regionaal regime Decreto 28/2016 + Decreto 31/2024. PGOU 2020 is geannuleerd, nieuwe planologie in voorbereiding."
+      },
+      "wijken": {
+        "gesloten": [],
+        "beperkt": [
+          "Woningen onder 37,5 m2: niet meer toegestaan voor regulier woongebruik (maart 2025 ordenanza), waardoor deze ook niet als VUT kunnen worden geregistreerd"
+        ],
+        "open": [
+          "Centro Torremolinos",
+          "La Carihuela",
+          "Bajondillo",
+          "Playamar",
+          "El Pinillo",
+          "Montemar",
+          "Los Alamos"
+        ]
+      },
+      "politieke_richting": "stabiel",
+      "politieke_notitie": "PP-bestuur, burgemeester Margarita del Cid. PGOU 2020 is in 2024 geannuleerd door rechterlijke uitspraak, waardoor planologische rechtsbasis tijdelijk zwakker is. Geen formele STR-zonering aangekondigd, wel infraviviendas-ordenanza (37,5 m2 minimum). Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Minimum 37,5 m2 vloeroppervlak voor woning (Ordenanza maart 2025, niet retroactief)",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)",
+        "Decreto 28/2016 minimum 25 m2 plus 14 m2 per gastenslot blijft van toepassing"
+      ],
+      "bronnen": [
+        {
+          "titel": "Ordenanza superficie minima 37,5 m2 Torremolinos",
+          "url": "https://revistalugardeencuentro.com/2025/03/27/torremolinos-ordenanza-viviendas-37m2/",
+          "datum": "2025-03-27",
+          "type": "tertiair"
+        },
+        {
+          "titel": "Anfitriones Responsables: Torremolinos VUT-regime",
+          "url": "https://www.anfitrionesresponsables.com/torremolinos",
+          "datum": null,
+          "type": "quaternair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "benalmadena": {
+      "common_name": "Benalmadena",
+      "huidige_status": "open",
+      "score_modificator": 0.3,
+      "saturatie_regel": {
+        "actief": false,
+        "drempel_percentage": null,
+        "meetniveau": null,
+        "bron_artikel": "Geen specifieke gemeentelijke saturatie-regel. Benalmadena volgt regionaal regime."
+      },
+      "wijken": {
+        "gesloten": [],
+        "beperkt": [
+          "Woningen waar VvE-statuten exclusief residentieel gebruik voorschrijven: BOE-resoluties 2026 (BOE-A-2026-4187 en BOE-A-2026-6063) bevestigen dat registrador NRA-toekenning kan opschorten zonder expliciete VvE-bevestiging dat STR is toegestaan"
+        ],
+        "open": [
+          "Benalmadena Costa",
+          "Benalmadena Pueblo",
+          "Arroyo de la Miel",
+          "Torremuelle",
+          "Torrequebrada",
+          "Carvajal-zijde"
+        ]
+      },
+      "politieke_richting": "stabiel",
+      "politieke_notitie": "PP-bestuur, burgemeester Juan Antonio Lara. Geen aangekondigde STR-zonering. Wel zichtbaar verscherpte registrar-controle bij NRA-aanvraag, met name op VvE-statutenclausules over exclusief residentieel gebruik. Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Zorgvuldige check VvE-statuten vereist (registrador Benalmadena nr. 2 schort regelmatig op)",
+        "Bij oudere VvE-statuten met zinsnede residencial / no comercial: aparte VvE-bevestiging dat STR toegestaan is",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)"
+      ],
+      "bronnen": [
+        {
+          "titel": "BOE-A-2026-4187 Resolucion DGSJFP Benalmadena STR-registratie",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-4187",
+          "datum": "2025-10-27",
+          "type": "primair"
+        },
+        {
+          "titel": "BOE-A-2026-6063 Resolucion DGSJFP Benalmadena calificacion negativa NRA",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-6063",
+          "datum": "2025-11-24",
+          "type": "primair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "nerja": {
+      "common_name": "Nerja",
+      "huidige_status": "open",
+      "score_modificator": 0.0,
+      "saturatie_regel": {
+        "actief": false,
+        "drempel_percentage": null,
+        "meetniveau": null,
+        "bron_artikel": "Geen specifieke gemeentelijke STR-verordening. Nerja valt onder regionaal Andalusisch regime."
+      },
+      "wijken": {
+        "gesloten": [],
+        "beperkt": [
+          "Casco antiguo (Balcon de Europa-omgeving): geen STR-verbod, wel hogere VvE-controle"
+        ],
+        "open": [
+          "Burriana",
+          "Maro (deelgemeente)",
+          "Capistrano-urbanisaties",
+          "El Playazo",
+          "Torrecilla",
+          "Carabeo"
+        ]
+      },
+      "politieke_richting": "stabiel",
+      "politieke_notitie": "PP-bestuur, burgemeester Jose Alberto Armijo. Nerja is sterk afhankelijk van toerisme en heeft geen STR-beperkingen aangekondigd. Wel actieve handhaving op niet-geregistreerde verhuur door regionale Junta de Andalucia plus MIVAU-platform-takedowns. Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Geen extra gemeentelijke eisen bovenop regionale regelgeving",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)"
+      ],
+      "bronnen": [
+        {
+          "titel": "Perez Parras Economists: Nerja VUT-praktijk en jaarrapportage",
+          "url": "https://perezparras.com/en/annual-reporting-of-the-rental-registration-number-nra-nrua/",
+          "datum": "2026-01-14",
+          "type": "quaternair"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    },
+    "sevilla": {
+      "common_name": "Sevilla",
+      "huidige_status": "saturatie_cap",
+      "score_modificator": 1.5,
+      "saturatie_regel": {
+        "actief": true,
+        "drempel_percentage": null,
+        "meetniveau": "barrio",
+        "bron_artikel": "Ordenanza de Limitacion de Viviendas Turisticas Sevilla, gepubliceerd oktober 2024, plus PGOU Sevilla 2022 dat VUT classificeert als terciario hospedaje (alleen toegestaan waar planning expliciet toestaat)."
+      },
+      "wijken": {
+        "gesloten": [
+          "Centro Historico (Casco Antiguo): nieuwe registraties tijdelijk opgeschort wegens saturatie",
+          "Triana: idem"
+        ],
+        "beperkt": [
+          "Nervion",
+          "Macarena"
+        ],
+        "open": [
+          "Distrito Este",
+          "Bellavista-La Palmera",
+          "Buitengebieden met residentiele bestemming"
+        ]
+      },
+      "politieke_richting": "verstrengend",
+      "politieke_notitie": "PP-bestuur, burgemeester Jose Luis Sanz. Sevilla heeft als eerste Andalusische grote stad zonering ingevoerd via PGOU 2022 plus de oktober 2024 Ordenanza. Druk vanuit residentenbeweging tegen toeristisch overgebruik blijft toenemen. Volgende lokale verkiezingen mei 2027.",
+      "extra_gemeentelijke_eisen": [
+        "Verplichte urbanistische compatibiliteit per zone (PGOU 2022 terciario hospedaje)",
+        "Geen nieuwe registraties Centro Historico en Triana",
+        "Onafhankelijke ingang vereist in plurifamiliaire gebouwen",
+        "VvE-toestemming met 60% meerderheid (LPH per 3 april 2025)"
+      ],
+      "bronnen": [
+        {
+          "titel": "Vesta Abogados: Viviendas turisticas Sevilla 2025",
+          "url": "https://vestaabogados.com/viviendas-turisticas-en-sevilla-y-andalucia-claves-legales-para-2025/",
+          "datum": "2025-11-05",
+          "type": "quaternair"
+        },
+        {
+          "titel": "Ordenanza Limitacion VUT Sevilla (octubre 2024) - via gemeentelijk portaal",
+          "url": "https://www.sevilla.org/",
+          "datum": "2024-10",
+          "type": "primair_te_verifieren"
+        }
+      ],
+      "laatst_geverifieerd": "2026-05-08",
+      "te_verifieren_voor": "2026-08-08"
+    }
+  },
+  "rangschikking_naar_lokaal_risico_nieuwe_instapper": [
+    {"rank": 1, "gemeente": "estepona", "totale_score": 5.85, "label": "Laagste lokale risico binnen Andalucia"},
+    {"rank": 2, "gemeente": "marbella", "totale_score": 6.35, "label": "Stabiel"},
+    {"rank": 2, "gemeente": "mijas", "totale_score": 6.35, "label": "Stabiel"},
+    {"rank": 2, "gemeente": "torremolinos", "totale_score": 6.35, "label": "Stabiel (let op 37,5 m2 minimum)"},
+    {"rank": 2, "gemeente": "nerja", "totale_score": 6.35, "label": "Stabiel"},
+    {"rank": 6, "gemeente": "benalmadena", "totale_score": 6.65, "label": "Stabiel met VvE-aandacht"},
+    {"rank": 7, "gemeente": "fuengirola", "totale_score": 7.35, "label": "Hoog: alleen onafhankelijke ingang"},
+    {"rank": 8, "gemeente": "sevilla", "totale_score": 7.85, "label": "Hoog: centrum gesloten"},
+    {"rank": 9, "gemeente": "malaga_stad", "totale_score": 8.35, "label": "Knockout: stadsbreed moratorium tot circa 2028"}
+  ],
+  "fase_observaties": {
+    "kernpunt_1": "De regio-eindscore van 6.35 voor Andalucia maskeert grote spreiding tussen gemeenten. Estepona zit op effectief 5.85 (acceptabel), Malaga stad op 8.35 (knockout). Een single-region score is dus onbruikbaar zonder gemeentelijke modulator.",
+    "kernpunt_2": "De PP regeert in alle 9 onderzochte gemeenten. Toch is de richting per gemeente verschillend: Malaga en Fuengirola verstrengend, Estepona en Mijas stabiel-faciliterend. Politieke kleur alleen is geen voorspeller.",
+    "kernpunt_3": "De LPH-wijziging per 3 april 2025 (60% VvE-meerderheid) is een sluipend risico in alle gemeenten. Benalmadena registrar-praktijk laat zien dat dit niet alleen theoretisch is.",
+    "kernpunt_4": "Alleen Marbella heeft expliciet aangekondigd geen Malaga-stijl cap te willen invoeren. Andere gemeenten houden de optie open en kunnen via PGOU-modificatie binnen 12-18 maanden naar gesloten status bewegen."
+  }
+}

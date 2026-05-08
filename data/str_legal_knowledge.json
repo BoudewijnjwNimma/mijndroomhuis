@@ -1,0 +1,229 @@
+{
+  "regions": {
+    "comunidad_valenciana": {
+      "weighted_total": 6.8,
+      "license_name": "Habitatge Turístic (HT)",
+      "license_cost_eur_min": 177,
+      "transfer_on_sale": true,
+      "municipal_restrictions": [
+        {
+          "municipality": "Valencia",
+          "status": "moratorium",
+          "description": "Valencia stad heeft een moratorium op nieuwe VT-vergunningen in het historisch centrum en Poblats Marítims"
+        },
+        {
+          "municipality": "Alicante",
+          "status": "beperkt",
+          "description": "Beperkingen in bepaalde zones van Alicante centrum"
+        },
+        {
+          "municipality": "Benidorm",
+          "status": "active",
+          "description": "Vergunningen beschikbaar, actieve toeristische zone"
+        },
+        {
+          "municipality": "Dénia",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Torrevieja",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Castellón de la Plana",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        }
+      ],
+      "risk_axes": {
+        "vergunning_verkrijgbaarheid": { "score": 7, "label": "Vergunning­verkrijg­baarheid" },
+        "regelgeving_stabiliteit": { "score": 6, "label": "Regelgeving­stabiliteit" },
+        "moratorium_risico": { "score": 8, "label": "Moratorium­risico" },
+        "fiscale_druk": { "score": 6, "label": "Fiscale druk" },
+        "handhaving_intensiteit": { "score": 7, "label": "Handhaving­intensiteit" }
+      }
+    },
+    "andalucia": {
+      "weighted_total": 5.2,
+      "license_name": "Vivienda con Fines Turísticos (VFT)",
+      "license_cost_eur_min": 100,
+      "transfer_on_sale": false,
+      "municipal_restrictions": [
+        {
+          "municipality": "Sevilla",
+          "status": "moratorium",
+          "description": "Sevilla centrum heeft een moratorium op nieuwe VFT-vergunningen in de historische binnenstad"
+        },
+        {
+          "municipality": "Marbella",
+          "status": "active",
+          "description": "Vergunningen beschikbaar in de meeste zones"
+        },
+        {
+          "municipality": "Malaga",
+          "status": "beperkt",
+          "description": "Restricties in bepaalde stadsdelen, quotumsysteem in werking"
+        },
+        {
+          "municipality": "Granada",
+          "status": "beperkt",
+          "description": "Beperkingen nabij Alhambra en Albaicín"
+        },
+        {
+          "municipality": "Torremolinos",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Nerja",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Fuengirola",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        }
+      ],
+      "risk_axes": {
+        "vergunning_verkrijgbaarheid": { "score": 5, "label": "Vergunning­verkrijg­baarheid" },
+        "regelgeving_stabiliteit": { "score": 5, "label": "Regelgeving­stabiliteit" },
+        "moratorium_risico": { "score": 5, "label": "Moratorium­risico" },
+        "fiscale_druk": { "score": 5, "label": "Fiscale druk" },
+        "handhaving_intensiteit": { "score": 6, "label": "Handhaving­intensiteit" }
+      }
+    },
+    "islas_baleares": {
+      "weighted_total": 8.4,
+      "license_name": "Estada Turística en Habitatge (ETV)",
+      "license_cost_eur_min": 0,
+      "transfer_on_sale": true,
+      "municipal_restrictions": [
+        {
+          "municipality": "Palma",
+          "status": "verbod",
+          "description": "Palma heeft een totaalverbod op vakantieverhuur in appartementen. Alleen vrijstaande woningen met ETV-vergunning zijn toegestaan"
+        },
+        {
+          "municipality": "Calvià",
+          "status": "moratorium",
+          "description": "Moratorium op nieuwe vergunningen in Calvià"
+        },
+        {
+          "municipality": "Ibiza",
+          "status": "beperkt",
+          "description": "Strict quotumsysteem van kracht; nauwelijks nieuwe vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Formentera",
+          "status": "verbod",
+          "description": "Vrijwel totaalverbod op nieuwe vakantieverhuur"
+        },
+        {
+          "municipality": "Menorca",
+          "status": "moratorium",
+          "description": "Moratorium op nieuwe vergunningen eilandbreed"
+        },
+        {
+          "municipality": "Alcúdia",
+          "status": "beperkt",
+          "description": "Beperkt aantal vergunningen beschikbaar in toeristische zones"
+        }
+      ],
+      "risk_axes": {
+        "vergunning_verkrijgbaarheid": { "score": 9, "label": "Vergunning­verkrijg­baarheid" },
+        "regelgeving_stabiliteit": { "score": 8, "label": "Regelgeving­stabiliteit" },
+        "moratorium_risico": { "score": 9, "label": "Moratorium­risico" },
+        "fiscale_druk": { "score": 8, "label": "Fiscale druk" },
+        "handhaving_intensiteit": { "score": 8, "label": "Handhaving­intensiteit" }
+      }
+    },
+    "murcia": {
+      "weighted_total": 4.6,
+      "license_name": "Vivienda Turística (VT)",
+      "license_cost_eur_min": 80,
+      "transfer_on_sale": false,
+      "municipal_restrictions": [
+        {
+          "municipality": "Cartagena",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Murcia",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Mazarrón",
+          "status": "active",
+          "description": "Vergunningen beschikbaar, populaire kustplaats"
+        },
+        {
+          "municipality": "Águilas",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        }
+      ],
+      "risk_axes": {
+        "vergunning_verkrijgbaarheid": { "score": 4, "label": "Vergunning­verkrijg­baarheid" },
+        "regelgeving_stabiliteit": { "score": 5, "label": "Regelgeving­stabiliteit" },
+        "moratorium_risico": { "score": 4, "label": "Moratorium­risico" },
+        "fiscale_druk": { "score": 5, "label": "Fiscale druk" },
+        "handhaving_intensiteit": { "score": 5, "label": "Handhaving­intensiteit" }
+      }
+    },
+    "canarias": {
+      "weighted_total": 5.8,
+      "license_name": "Vivienda Vacacional (VV)",
+      "license_cost_eur_min": 150,
+      "transfer_on_sale": false,
+      "municipal_restrictions": [
+        {
+          "municipality": "Las Palmas de Gran Canaria",
+          "status": "beperkt",
+          "description": "Beperkingen in bepaalde zones; vergunningsvrije zones aangewezen"
+        },
+        {
+          "municipality": "Santa Cruz de Tenerife",
+          "status": "active",
+          "description": "Vergunningen beschikbaar"
+        },
+        {
+          "municipality": "Arrecife",
+          "status": "moratorium",
+          "description": "Moratorium op nieuwe vergunningen in het centrum van Arrecife"
+        },
+        {
+          "municipality": "Adeje",
+          "status": "active",
+          "description": "Vergunningen beschikbaar, populaire toeristische zone (Playa de las Américas)"
+        },
+        {
+          "municipality": "Tías",
+          "status": "active",
+          "description": "Vergunningen beschikbaar (Puerto del Carmen)"
+        },
+        {
+          "municipality": "San Bartolomé de Tirajana",
+          "status": "active",
+          "description": "Vergunningen beschikbaar (Playa del Inglés, Maspalomas)"
+        },
+        {
+          "municipality": "Puerto de la Cruz",
+          "status": "beperkt",
+          "description": "Beperkingen in oudere toeristische zones"
+        }
+      ],
+      "risk_axes": {
+        "vergunning_verkrijgbaarheid": { "score": 6, "label": "Vergunning­verkrijg­baarheid" },
+        "regelgeving_stabiliteit": { "score": 5, "label": "Regelgeving­stabiliteit" },
+        "moratorium_risico": { "score": 6, "label": "Moratorium­risico" },
+        "fiscale_druk": { "score": 6, "label": "Fiscale druk" },
+        "handhaving_intensiteit": { "score": 6, "label": "Handhaving­intensiteit" }
+      }
+    }
+  }
+}
