@@ -1,19 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { geocodeerAdres } from '@/lib/geocode'
+import { geocodeAddress } from '@/lib/geocode'
 
 export async function GET(request: NextRequest) {
-  const adres = request.nextUrl.searchParams.get('adres')
-  if (!adres) {
-    return NextResponse.json({ error: 'Adres is verplicht' }, { status: 400 })
+  const address = request.nextUrl.searchParams.get('address')
+  if (!address) {
+    return NextResponse.json({ error: 'Address parameter is required' }, { status: 400 })
   }
 
   try {
-    const result = await geocodeerAdres(adres)
+    const result = await geocodeAddress(address)
     return NextResponse.json(result)
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Geocoding mislukt'
-    const status = message.includes('niet gevonden') ? 404
-      : message.includes('ondersteunde') ? 422
+    const message = error instanceof Error ? error.message : 'Geocoding failed'
+    const status  = message.includes('not found') ? 404
+      : message.includes('supported')             ? 422
       : 500
     return NextResponse.json({ error: message }, { status })
   }

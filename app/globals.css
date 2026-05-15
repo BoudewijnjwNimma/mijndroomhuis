@@ -14,8 +14,8 @@ html {
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  color: #30342D;
-  background-color: #E3EBE0;
+  color: #1D1D1B;
+  background-color: #F7F4EE;
 }
 
 @layer utilities {

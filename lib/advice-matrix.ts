@@ -1,81 +1,78 @@
-import type { Verdict, AdviesResult, LegalResult } from '@/types'
+import type { Verdict, AdviceResult, LegalResult } from '@/types'
 
-const REGIO_NAMEN_NL: Record<string, string> = {
-  comunidad_valenciana: 'de Comunitat Valenciana',
-  andalucia: 'Andalusië',
-  islas_baleares: 'de Balearen',
-  murcia: 'Murcia',
-  canarias: 'de Canarische Eilanden',
+const REGION_NAMES_EN: Record<string, string> = {
+  comunidad_valenciana: 'the Comunitat Valenciana',
+  andalucia:            'Andalusia',
+  islas_baleares:       'the Balearic Islands',
+  murcia:               'Murcia',
+  canarias:             'the Canary Islands',
 }
 
-function bepaalVerdictMatrix(
+function determineVerdictMatrix(
   weighted_total: number,
-  bruto_yield: number,
+  gross_yield: number,
 ): Verdict {
-  const yieldPct = bruto_yield * 100
+  const yieldPct = gross_yield * 100
 
   if (weighted_total <= 5.5) {
-    if (yieldPct >= 6) return 'KOPEN'
-    if (yieldPct >= 4) return 'NEUTRAAL'
-    return 'NIET KOPEN'
+    if (yieldPct >= 6) return 'BUY'
+    if (yieldPct >= 4) return 'NEUTRAL'
+    return 'DO NOT BUY'
   }
 
   if (weighted_total <= 7.5) {
-    if (yieldPct >= 4) return 'NEUTRAAL'
-    return 'NIET KOPEN'
+    if (yieldPct >= 4) return 'NEUTRAL'
+    return 'DO NOT BUY'
   }
 
   // weighted_total > 7.5
-  if (yieldPct >= 6) return 'NEUTRAAL'
-  return 'NIET KOPEN'
+  if (yieldPct >= 6) return 'NEUTRAL'
+  return 'DO NOT BUY'
 }
 
-function stelUitleg(
+function buildExplanation(
   verdict: Verdict,
   legal: LegalResult,
-  risico_gecorrigeerde_yield: number,
-  heeft_knock_out: boolean,
+  risk_adjusted_yield: number,
+  has_knock_out: boolean,
 ): string {
-  const regio = REGIO_NAMEN_NL[legal.regio] ?? legal.regio
-  const yieldPct = (risico_gecorrigeerde_yield * 100).toFixed(1)
-  const risicoScore = legal.weighted_total.toFixed(1)
+  const region    = REGION_NAMES_EN[legal.regio] ?? legal.regio
+  const yieldPct  = (risk_adjusted_yield * 100).toFixed(1)
+  const riskScore = legal.weighted_total.toFixed(1)
 
-  if (heeft_knock_out) {
-    return `Vanwege een actief moratorium of verbod in ${legal.gemeente} is het maximale advies NEUTRAAL, ongeacht het rendement. Raadpleeg een lokale jurist voor de actuele vergunningsstatus.`
+  if (has_knock_out) {
+    return `Due to an active moratorium or ban in ${legal.municipality}, the maximum recommendation is NEUTRAL regardless of yield. Consult a local lawyer for the current licence status.`
   }
 
   switch (verdict) {
-    case 'KOPEN':
-      return `De combinatie van een aantrekkelijk risico-gecorrigeerd rendement van ${yieldPct}% en een relatief gunstig juridisch klimaat in ${regio} (risicoscore ${risicoScore}/10) maakt dit een interessante investeringskans. Verifieer de vergunningsstatus lokaal vóór aankoop.`
-    case 'NEUTRAAL':
+    case 'BUY':
+      return `The combination of an attractive risk-adjusted yield of ${yieldPct}% and a relatively favourable regulatory climate in ${region} (risk score ${riskScore}/10) makes this a compelling investment opportunity. Verify the licence status locally before purchasing.`
+    case 'NEUTRAL':
       if (legal.weighted_total > 7.5) {
-        return `Het juridisch risico in ${regio} is hoog (score ${risicoScore}/10), wat de potentiële rendementen sterk beïnvloedt. Een risico-gecorrigeerd rendement van ${yieldPct}% rechtvaardigt geen koopadvies zonder grondige juridische due diligence.`
+        return `The legal risk in ${region} is high (score ${riskScore}/10), which significantly impacts potential returns. A risk-adjusted yield of ${yieldPct}% does not justify a buy recommendation without thorough legal due diligence.`
       }
-      return `Het risico-gecorrigeerd rendement van ${yieldPct}% in ${regio} biedt matige perspectieven. Verdiep u in de lokale vergunningsmarkt en overweeg een second opinion van een Spaanse jurist voordat u een beslissing neemt.`
-    case 'NIET KOPEN':
-      return `Het risico-gecorrigeerd rendement van ${yieldPct}% is te laag in verhouding tot het juridisch risico in ${regio} (score ${risicoScore}/10). Op basis van de huidige cijfers wegen de risico's niet op tegen het verwachte rendement.`
+      return `The risk-adjusted yield of ${yieldPct}% in ${region} offers moderate prospects. Investigate the local licence market further and consider a second opinion from a Spanish lawyer before making a decision.`
+    case 'DO NOT BUY':
+      return `The risk-adjusted yield of ${yieldPct}% is too low relative to the legal risk in ${region} (score ${riskScore}/10). Based on current figures, the risks do not justify the expected return.`
   }
 }
 
-export function bepaalAdvies(
+export function determineAdvice(
   legal: LegalResult,
-  risico_gecorrigeerde_yield: number,
-): AdviesResult {
-  let verdict = bepaalVerdictMatrix(
-    legal.weighted_total,
-    risico_gecorrigeerde_yield,
-  )
+  risk_adjusted_yield: number,
+): AdviceResult {
+  let verdict = determineVerdictMatrix(legal.weighted_total, risk_adjusted_yield)
 
-  const heeft_knock_out = legal.knock_out_warning !== null
-  if (heeft_knock_out && verdict === 'KOPEN') {
-    verdict = 'NEUTRAAL'
+  const has_knock_out = legal.knock_out_warning !== null
+  if (has_knock_out && verdict === 'BUY') {
+    verdict = 'NEUTRAL'
   }
 
-  const uitleg = stelUitleg(verdict, legal, risico_gecorrigeerde_yield, heeft_knock_out)
+  const explanation = buildExplanation(verdict, legal, risk_adjusted_yield, has_knock_out)
 
   return {
     verdict,
-    uitleg,
-    risico_aanpassing_pp: legal.risico_aanpassing * 100,
+    explanation,
+    risk_adjustment_pp: legal.risk_adjustment * 100,
   }
 }

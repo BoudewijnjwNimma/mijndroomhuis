@@ -1,38 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { berekenYieldMetVergunning } from '@/lib/yield-calculator'
-import { analyseerJuridisch, getVergunningskosten } from '@/lib/legal-engine'
-import { bepaalAdvies } from '@/lib/advice-matrix'
-import { geocodeerAdres } from '@/lib/geocode'
+import { calculateYieldWithLicense } from '@/lib/yield-calculator'
+import { analyzeLegal, getLicenseCosts } from '@/lib/legal-engine'
+import { determineAdvice } from '@/lib/advice-matrix'
+import { geocodeAddress } from '@/lib/geocode'
 import type { AnalyseInput, AnalyseResult, RegionKey } from '@/types'
 
-const MOCK_MARKTDATA: Record<RegionKey, { bezettingsgraad: number; nachtprijs: number }> = {
-  comunidad_valenciana: { bezettingsgraad: 0.62, nachtprijs: 115 },
-  andalucia:            { bezettingsgraad: 0.65, nachtprijs: 125 },
-  islas_baleares:       { bezettingsgraad: 0.72, nachtprijs: 185 },
-  murcia:               { bezettingsgraad: 0.55, nachtprijs: 90 },
-  canarias:             { bezettingsgraad: 0.75, nachtprijs: 130 },
+const MOCK_MARKET_DATA: Record<RegionKey, { occupancy_rate: number; avg_nightly_rate: number }> = {
+  comunidad_valenciana: { occupancy_rate: 0.62, avg_nightly_rate: 115 },
+  andalucia:            { occupancy_rate: 0.65, avg_nightly_rate: 125 },
+  islas_baleares:       { occupancy_rate: 0.72, avg_nightly_rate: 185 },
+  murcia:               { occupancy_rate: 0.55, avg_nightly_rate:  90 },
+  canarias:             { occupancy_rate: 0.75, avg_nightly_rate: 130 },
 }
 
 const AIRROI_BASE = 'https://api.airroi.com'
 
-async function haalMarktData(
+async function fetchMarketData(
   regio: RegionKey,
-  adres: string,
+  address: string,
   bedrooms: number,
   baths: number,
   guests: number,
-  bezettingsgraad_override?: number,
-  nachtprijs_override?: number,
-): Promise<{ bezettingsgraad: number; nachtprijs: number; bron: string }> {
-  const apiKey = process.env.AIRROI_API_KEY
-  const defaults = MOCK_MARKTDATA[regio]
+  occupancy_override?: number,
+  nightly_rate_override?: number,
+): Promise<{ occupancy_rate: number; avg_nightly_rate: number; source: string }> {
+  const apiKey   = process.env.AIRROI_API_KEY
+  const defaults = MOCK_MARKET_DATA[regio]
 
   if (apiKey && apiKey !== 'your_airroi_api_key_here') {
     const url = new URL(`${AIRROI_BASE}/calculator/estimate`)
-    url.searchParams.set('address', adres)
+    url.searchParams.set('address',  address)
     url.searchParams.set('bedrooms', String(bedrooms))
-    url.searchParams.set('baths', String(baths))
-    url.searchParams.set('guests', String(guests))
+    url.searchParams.set('baths',    String(baths))
+    url.searchParams.set('guests',   String(guests))
     url.searchParams.set('currency', 'native')
 
     console.log(`[AirROI] GET ${url.toString()}`)
@@ -40,7 +40,7 @@ async function haalMarktData(
     try {
       const response = await fetch(url.toString(), {
         headers: { 'x-api-key': apiKey },
-        signal: AbortSignal.timeout(8000),
+        signal:  AbortSignal.timeout(8000),
       })
 
       console.log(`[AirROI] HTTP status: ${response.status}`)
@@ -49,46 +49,43 @@ async function haalMarktData(
         const data = await response.json()
         console.log('[AirROI] Response body:', JSON.stringify(data))
 
-        // Accepteer beide mogelijke veldnamen voor bezettingsgraad en ADR
-        const rawBezetting = data.occupancy_rate ?? data.occupancy ?? data.occupancyRate
-        const rawNachtprijs = data.adr ?? data.average_daily_rate ?? data.averageDailyRate ?? data.avg_nightly_rate
+        const rawOccupancy   = data.occupancy_rate ?? data.occupancy ?? data.occupancyRate
+        const rawNightlyRate = data.adr ?? data.average_daily_rate ?? data.averageDailyRate ?? data.avg_nightly_rate
 
-        if (rawBezetting == null || rawNachtprijs == null) {
-          console.warn('[AirROI] Verwachte velden ontbreken in response')
-          console.warn('[AirROI] Beschikbare velden:', Object.keys(data).join(', '))
+        if (rawOccupancy == null || rawNightlyRate == null) {
+          console.warn('[AirROI] Expected fields missing in response')
+          console.warn('[AirROI] Available fields:', Object.keys(data).join(', '))
         } else {
-          // Bezettingsgraad: normaliseer naar 0-1 als de API een percentage geeft
-          const bezettingsgraad = bezettingsgraad_override
-            ?? (rawBezetting > 1 ? rawBezetting / 100 : rawBezetting)
-          const nachtprijs = nachtprijs_override ?? rawNachtprijs
+          const occupancy_rate   = occupancy_override   ?? (rawOccupancy > 1 ? rawOccupancy / 100 : rawOccupancy)
+          const avg_nightly_rate = nightly_rate_override ?? rawNightlyRate
 
-          if (isNaN(bezettingsgraad) || isNaN(nachtprijs)) {
-            console.warn('[AirROI] Velden aanwezig maar NaN na conversie:', { rawBezetting, rawNachtprijs })
+          if (isNaN(occupancy_rate) || isNaN(avg_nightly_rate)) {
+            console.warn('[AirROI] Fields present but NaN after conversion:', { rawOccupancy, rawNightlyRate })
           } else {
-            console.log(`[AirROI] OK — bezetting: ${bezettingsgraad}, nachtprijs: ${nachtprijs}`)
-            return { bezettingsgraad, nachtprijs, bron: 'AirROI API' }
+            console.log(`[AirROI] OK — occupancy: ${occupancy_rate}, nightly rate: ${avg_nightly_rate}`)
+            return { occupancy_rate, avg_nightly_rate, source: 'AirROI API' }
           }
         }
       } else {
-        const body = await response.text().catch(() => '(geen body)')
-        console.error(`[AirROI] Foutresponse ${response.status}: ${body.slice(0, 300)}`)
+        const body = await response.text().catch(() => '(no body)')
+        console.error(`[AirROI] Error response ${response.status}: ${body.slice(0, 300)}`)
       }
     } catch (err) {
-      console.error('[AirROI] Verzoek mislukt:', err instanceof Error ? err.message : String(err))
+      console.error('[AirROI] Request failed:', err instanceof Error ? err.message : String(err))
     }
 
     return {
-      bezettingsgraad: bezettingsgraad_override ?? defaults.bezettingsgraad,
-      nachtprijs: nachtprijs_override ?? defaults.nachtprijs,
-      bron: 'AirROI API (schatting op basis van regio)',
+      occupancy_rate:   occupancy_override   ?? defaults.occupancy_rate,
+      avg_nightly_rate: nightly_rate_override ?? defaults.avg_nightly_rate,
+      source: 'AirROI API (regional estimate)',
     }
   }
 
-  console.log(`[AirROI] Geen API-sleutel — regionale schatting voor ${regio}`)
+  console.log(`[AirROI] No API key — using regional estimate for ${regio}`)
   return {
-    bezettingsgraad: bezettingsgraad_override ?? defaults.bezettingsgraad,
-    nachtprijs: nachtprijs_override ?? defaults.nachtprijs,
-    bron: 'Regionale marktschatting (AirROI API-sleutel niet geconfigureerd)',
+    occupancy_rate:   occupancy_override   ?? defaults.occupancy_rate,
+    avg_nightly_rate: nightly_rate_override ?? defaults.avg_nightly_rate,
+    source: 'Regional market estimate (AirROI API key not configured)',
   }
 }
 
@@ -97,102 +94,101 @@ export async function POST(request: NextRequest) {
   try {
     body = await request.json()
   } catch {
-    return NextResponse.json({ error: 'Ongeldige JSON invoer' }, { status: 400 })
+    return NextResponse.json({ error: 'Invalid JSON input' }, { status: 400 })
   }
 
   const {
-    adres, aankoopprijs, meubilair,
+    address, purchase_price, furnishing,
     bedrooms = 2, baths = 1, guests = 4,
-    bezettingsgraad_override, nachtprijs_override,
+    occupancy_override, nightly_rate_override,
   } = body
-  console.log(`[Analyse] Verzoek ontvangen — adres: "${adres}", prijs: ${aankoopprijs}, bedrooms: ${bedrooms}, baths: ${baths}, guests: ${guests}`)
 
-  if (!adres || typeof adres !== 'string' || adres.trim().length < 5) {
+  console.log(`[Analysis] Request received — address: "${address}", price: ${purchase_price}, bedrooms: ${bedrooms}, baths: ${baths}, guests: ${guests}`)
+
+  if (!address || typeof address !== 'string' || address.trim().length < 5) {
     return NextResponse.json(
-      { error: 'Voer een geldig adres in (minimaal 5 tekens)' },
+      { error: 'Please enter a valid address (minimum 5 characters)' },
       { status: 400 },
     )
   }
-  if (!aankoopprijs || aankoopprijs < 50_000 || aankoopprijs > 10_000_000) {
+  if (!purchase_price || purchase_price < 50_000 || purchase_price > 10_000_000) {
     return NextResponse.json(
-      { error: 'Aankoopprijs moet tussen €50.000 en €10.000.000 liggen' },
+      { error: 'Purchase price must be between €50,000 and €10,000,000' },
       { status: 400 },
     )
   }
 
   try {
-    console.log('[Analyse] Stap 1: geocoding…')
-    const geocode = await geocodeerAdres(adres.trim())
-    console.log(`[Analyse] Geocode OK — regio: ${geocode.regio}, gemeente: ${geocode.gemeente}`)
+    console.log('[Analysis] Step 1: geocoding…')
+    const geocode = await geocodeAddress(address.trim())
+    console.log(`[Analysis] Geocode OK — region: ${geocode.regio}, municipality: ${geocode.municipality}`)
 
-    console.log('[Analyse] Stap 2: marktdata ophalen…')
-    const marktdata = await haalMarktData(
+    console.log('[Analysis] Step 2: fetching market data…')
+    const market = await fetchMarketData(
       geocode.regio,
-      adres.trim(),
+      address.trim(),
       bedrooms,
       baths,
       guests,
-      bezettingsgraad_override,
-      nachtprijs_override,
+      occupancy_override,
+      nightly_rate_override,
     )
-    console.log(`[Analyse] Marktdata — bezetting: ${marktdata.bezettingsgraad}, nachtprijs: ${marktdata.nachtprijs}, bron: ${marktdata.bron}`)
+    console.log(`[Analysis] Market data — occupancy: ${market.occupancy_rate}, nightly rate: ${market.avg_nightly_rate}, source: ${market.source}`)
 
-    console.log('[Analyse] Stap 3: yield-berekening…')
-    const vergunningskosten = getVergunningskosten(geocode.regio)
-    const yieldResult = berekenYieldMetVergunning(
+    console.log('[Analysis] Step 3: yield calculation…')
+    const license_costs = getLicenseCosts(geocode.regio)
+    const yieldResult   = calculateYieldWithLicense(
       {
-        aankoopprijs,
-        regio: geocode.regio,
-        bezettingsgraad: marktdata.bezettingsgraad,
-        gemiddelde_nachtprijs: marktdata.nachtprijs,
-        meubilair,
+        purchase_price,
+        regio:            geocode.regio,
+        occupancy_rate:   market.occupancy_rate,
+        avg_nightly_rate: market.avg_nightly_rate,
+        furnishing,
       },
-      vergunningskosten,
+      license_costs,
     )
-    console.log(`[Analyse] Yield — bruto: ${(yieldResult.bruto_yield * 100).toFixed(2)}%, NOI: €${yieldResult.netto_operationele_inkomsten.toFixed(0)}`)
+    console.log(`[Analysis] Yield — gross: ${(yieldResult.gross_yield * 100).toFixed(2)}%, NOI: €${yieldResult.net_operating_income.toFixed(0)}`)
 
-    console.log('[Analyse] Stap 4: juridische analyse…')
-    const legalResult = analyseerJuridisch(
+    console.log('[Analysis] Step 4: legal analysis…')
+    const legalResult = analyzeLegal(
       geocode.regio,
-      geocode.gemeente,
-      yieldResult.bruto_yield,
+      geocode.municipality,
+      yieldResult.gross_yield,
     )
-    console.log(`[Analyse] Legal — weighted_total: ${legalResult.weighted_total}, knock-out: ${legalResult.knock_out_warning ?? 'geen'}`)
+    console.log(`[Analysis] Legal — weighted_total: ${legalResult.weighted_total}, knock-out: ${legalResult.knock_out_warning ?? 'none'}`)
 
-    const risico_gecorrigeerde_yield =
-      yieldResult.bruto_yield + legalResult.risico_aanpassing
+    const risk_adjusted_yield = yieldResult.gross_yield + legalResult.risk_adjustment
+    const advice              = determineAdvice(legalResult, risk_adjusted_yield)
+    console.log(`[Analysis] Advice: ${advice.verdict} (risk-adjusted yield: ${(risk_adjusted_yield * 100).toFixed(2)}%)`)
 
-    const advies = bepaalAdvies(legalResult, risico_gecorrigeerde_yield)
-    console.log(`[Analyse] Advies: ${advies.verdict} (risico-gecorrigeerde yield: ${(risico_gecorrigeerde_yield * 100).toFixed(2)}%)`)
-
-    const terugverdientijd =
-      yieldResult.netto_operationele_inkomsten > 0
-        ? yieldResult.totale_investering / yieldResult.netto_operationele_inkomsten
+    const payback_period =
+      yieldResult.net_operating_income > 0
+        ? yieldResult.total_investment / yieldResult.net_operating_income
         : null
 
-    const analyseResult: AnalyseResult = {
-      adres: adres.trim(),
-      aankoopprijs,
-      yield: yieldResult,
-      legal: legalResult,
-      advies,
-      marktdata: {
-        bezettingsgraad: marktdata.bezettingsgraad,
-        gemiddelde_nachtprijs: marktdata.nachtprijs,
-        bron: marktdata.bron,
+    const result: AnalyseResult = {
+      address:      address.trim(),
+      purchase_price,
+      yield:        yieldResult,
+      legal:        legalResult,
+      advice,
+      market_data: {
+        occupancy_rate:   market.occupancy_rate,
+        avg_nightly_rate: market.avg_nightly_rate,
+        source:           market.source,
       },
-      risico_gecorrigeerde_yield,
-      terugverdientijd,
-      gegenereerd_op: new Date().toISOString(),
+      risk_adjusted_yield,
+      payback_period,
+      generated_at: new Date().toISOString(),
     }
 
-    console.log('[Analyse] Klaar — resultaat verstuurd')
-    return NextResponse.json(analyseResult)
+    console.log('[Analysis] Done — result sent')
+    return NextResponse.json(result)
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    console.error('[Analyse] Fout tijdens verwerking:', message)
+    console.error('[Analysis] Error during processing:', message)
     if (error instanceof Error && error.stack) {
-      console.error('[Analyse] Stack trace:', error.stack)
+      console.error('[Analysis] Stack trace:', error.stack)
     }
     return NextResponse.json({ error: message }, { status: 500 })
   }

@@ -30,85 +30,85 @@ export interface LegalKnowledgeBase {
 }
 
 export interface YieldInput {
-  aankoopprijs: number
+  purchase_price: number
   regio: RegionKey
-  bezettingsgraad: number
-  gemiddelde_nachtprijs: number
-  meubilair?: number
+  occupancy_rate: number
+  avg_nightly_rate: number
+  furnishing?: number
 }
 
 export interface YieldResult {
-  bruto_huurinkomsten: number
-  beheerkosten: number
-  operationele_kosten: number
-  netto_operationele_inkomsten: number
-  totale_investering: number
-  bruto_yield: number
-  itp_bedrag: number
+  gross_rental_income: number
+  management_costs: number
+  operational_costs: number
+  net_operating_income: number
+  total_investment: number
+  gross_yield: number
+  itp_amount: number
   itp_rate: number
-  vergunningskosten: number
-  meubilair: number
+  license_costs: number
+  furnishing_costs: number
 }
 
 export interface LegalResult {
   regio: RegionKey
-  regio_naam: string
-  gemeente: string
+  region_name: string
+  municipality: string
   weighted_total: number
   license_name: string
   license_cost_eur_min: number
   transfer_on_sale: boolean
   knock_out_warning: string | null
-  saturatie_warning: string | null
-  risico_aanpassing: number
+  saturation_warning: string | null
+  risk_adjustment: number
   risk_axes: Record<string, RiskAxis>
-  gemeente_score: number | null
-  gemeente_status: string | null
-  gemeente_naam: string | null
-  gemeente_axes_aangepast: boolean
+  municipal_score: number | null
+  municipal_status: string | null
+  municipal_name: string | null
+  municipal_axes_adjusted: boolean
 }
 
-export type Verdict = 'KOPEN' | 'NEUTRAAL' | 'NIET KOPEN'
+export type Verdict = 'BUY' | 'NEUTRAL' | 'DO NOT BUY'
 
-export interface AdviesResult {
+export interface AdviceResult {
   verdict: Verdict
-  uitleg: string
-  risico_aanpassing_pp: number
+  explanation: string
+  risk_adjustment_pp: number
 }
 
-export interface MarktData {
-  bezettingsgraad: number
-  gemiddelde_nachtprijs: number
-  bron: string
+export interface MarketData {
+  occupancy_rate: number
+  avg_nightly_rate: number
+  source: string
 }
 
 export interface AnalyseResult {
-  adres: string
-  aankoopprijs: number
+  address: string
+  purchase_price: number
   yield: YieldResult
   legal: LegalResult
-  advies: AdviesResult
-  marktdata: MarktData
-  risico_gecorrigeerde_yield: number
-  terugverdientijd: number | null
-  gegenereerd_op: string
+  advice: AdviceResult
+  market_data: MarketData
+  risk_adjusted_yield: number
+  payback_period: number | null
+  generated_at: string
 }
 
 export interface GeocodeResult {
   regio: RegionKey
-  regio_naam: string
-  gemeente: string
+  region_name: string
+  municipality: string
   lat: number
   lon: number
 }
 
 export interface AnalyseInput {
-  adres: string
-  aankoopprijs: number
-  meubilair?: number
+  address: string
+  purchase_price: number
+  furnishing?: number
   bedrooms?: number
   baths?: number
   guests?: number
-  bezettingsgraad_override?: number
-  nachtprijs_override?: number
+  occupancy_override?: number
+  nightly_rate_override?: number
 }

@@ -5,24 +5,19 @@ import { PDFDownloadLink } from '@react-pdf/renderer'
 import { AnalysePDF } from '@/lib/pdf-generator'
 import type { AnalyseResult } from '@/types'
 
-// De @react-pdf/renderer types staan geen render-prop als children toe in TS,
-// maar het werkt correct op runtime. We casten naar any om de build niet te blokkeren.
 const DownloadLink = PDFDownloadLink as any
 
 interface Props {
   data: AnalyseResult
-  /** Wordt aangeroepen zodra de gebruiker op de knop klikt (download gestart) */
   onDownload?: () => void
-  /** 'gate' = grote prominente knop voor de tussenpagina */
   variant?: 'default' | 'gate'
 }
 
 export default function PDFExportKnop({ data, onDownload, variant = 'default' }: Props) {
-  const fileName = `mijndroomhuis-analyse-${new Date().toISOString().slice(0, 10)}.pdf`
+  const fileName = `mijndroomhuis-analysis-${new Date().toISOString().slice(0, 10)}.pdf`
 
   if (variant === 'gate') {
     return (
-      // div vangt de klik af zodat onDownload vóór de navigatie van de <a> wordt aangeroepen
       <div onClick={onDownload}>
         <DownloadLink document={<AnalysePDF data={data} />} fileName={fileName}>
           {({ loading }: { loading: boolean }) => (
@@ -33,14 +28,14 @@ export default function PDFExportKnop({ data, onDownload, variant = 'default' }:
               {loading ? (
                 <>
                   <span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  PDF wordt aangemaakt…
+                  Generating PDF…
                 </>
               ) : (
                 <>
                   <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293V19a2 2 0 01-2 2z" />
                   </svg>
-                  Download gratis rapport
+                  Download free report
                 </>
               )}
             </button>
@@ -50,7 +45,6 @@ export default function PDFExportKnop({ data, onDownload, variant = 'default' }:
     )
   }
 
-  // variant === 'default': kleine knop in de resultatenpagina
   return (
     <DownloadLink document={<AnalysePDF data={data} />} fileName={fileName}>
       {({ loading }: { loading: boolean }) => (
@@ -61,14 +55,14 @@ export default function PDFExportKnop({ data, onDownload, variant = 'default' }:
           {loading ? (
             <>
               <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-              PDF wordt aangemaakt…
+              Generating PDF…
             </>
           ) : (
             <>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              Download PDF-rapport
+              Download PDF report
             </>
           )}
         </button>
